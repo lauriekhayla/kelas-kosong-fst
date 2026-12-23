@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kelas Kosong FST UIN Jakarta</title>
+<meta name="claude:search" content="Denah per lantai Fakultas Sains dan Teknologi UIN Syarif Hidayatullah Jakarta untuk melihat ruang kelas kosong atau terisi. Ada halaman masuk: PJ matkul bisa mengubah status kelas, pengguna lain hanya melihat. Gayanya santai dengan warna cerah dan bentuk seperti stiker.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=Plus+Jakarta+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1ebff;--card:#fff;--ink:#1d1233;--mut:#574a72;--off:#e4ddf3;--pop:#7a3cff;--lime:#d4ff3f;--pink:#ff8fd1;--ok:#8ff05a;--no:#ff5c7a;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#170f29;--card:#241a3d;--ink:#f3eeff;--mut:#b9add6;--off:#342852;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#170f29;--card:#241a3d;--ink:#f3eeff;--mut:#b9add6;--off:#342852;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Plus Jakarta Sans",system-ui,sans-serif}
+h1,h2,.num{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;margin:0;line-height:1.05}
+button,input{font:inherit;color:var(--ink);background:var(--card);border:2.5px solid var(--ink);border-radius:14px;padding:10px 16px}
+button{cursor:pointer;font-weight:700;box-shadow:3px 3px 0 var(--ink)}button:active{transform:translate(3px,3px);box-shadow:none}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+.pri{background:var(--pop);color:#fff}
+#login{min-height:100vh;display:flex;flex-wrap:wrap;gap:22px;align-content:center;justify-content:center;padding:22px}
+.sign,form{flex:1 1 300px;max-width:440px;border:3px solid var(--ink);border-radius:28px;box-shadow:8px 8px 0 var(--ink);padding:30px}
+.sign{background:var(--lime);color:#1d1233;transform:rotate(-1.5deg)}
+.sign h1{font-size:clamp(2.8rem,11vw,4.6rem);margin-bottom:14px}
+form{background:var(--card);display:flex;flex-direction:column;gap:9px}
+#err{color:var(--no);min-height:1.4em;margin:0;font-weight:700}
+header{margin:12px;background:var(--pop);color:#fff;border:3px solid var(--ink);border-radius:22px;padding:12px 18px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+header h1{font-size:1.7rem}header button{padding:5px 14px}
+main{padding:8px 12px 24px;max-width:1100px;margin:auto}
+nav{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+nav button{border-radius:99px;padding:7px 18px}
+nav button[aria-pressed=true]{background:var(--lime);color:#1d1233}
+#sum{font-size:clamp(1.7rem,6vw,2.6rem)}
+.key{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px;font-size:14px}
+.key span:not(:empty){background:var(--card);border-radius:99px;padding:3px 12px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px}
+.wrap{overflow-x:auto;background:var(--card);border:3px solid var(--ink);border-radius:24px;padding:12px}
+.side{text-align:center;font-weight:700;margin:6px}
+.map{min-width:800px;display:grid;grid-template-columns:118px 1fr 118px;gap:6px}
+.row{grid-column:1/-1;display:flex;gap:6px}.col{display:flex;flex-direction:column;gap:6px}
+.half{flex:1 1 0;min-width:0;display:flex;gap:6px}
+.r{flex:1 1 0;min-width:0;min-height:90px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:4px;border:0;border-radius:14px;box-shadow:none;font-size:11.5px;font-weight:400;line-height:1.25;background:var(--off);color:var(--mut);overflow-wrap:anywhere}
+.r.kls{background:var(--ok);color:#1d1233;border:2.5px solid #1d1233;font-weight:700}
+button.r.kls{box-shadow:2px 3px 0 #1d1233}
+.r.kls.no{background:var(--no)}.r.kls.bk{background:#ffd23f}
+.num{font-size:21px}
+.r.lob{flex:0 0 104px;font-weight:700;color:var(--ink);background:var(--pink);color:#1d1233}
+.map[data-f="5"] .row .r.wc,.map[data-f="7"] .row .r.wc{flex:0 0 106px}
+.mid{border:3px dashed var(--mut);border-radius:22px;display:grid;place-content:center;text-align:center;font:800 2.6rem "Bricolage Grotesque",sans-serif;padding:12px}
+dialog{background:var(--card);color:var(--ink);border:3px solid var(--ink);border-radius:24px;box-shadow:8px 8px 0 var(--pop);width:min(360px,92vw)}
+dialog label{display:block;margin:12px 0}dialog input{width:100%}
+.act{display:flex;gap:10px;flex-wrap:wrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chips button{padding:3px 12px;border-radius:99px;background:var(--ok);color:#1d1233}
+.r:focus{outline:5px solid var(--pop);outline-offset:2px}
+details{margin-top:16px;background:var(--card);border:2.5px solid var(--ink);border-radius:18px;padding:12px 18px}summary{font-weight:700;cursor:pointer}
+dialog{max-height:92vh;overflow:auto}dialog h3{font:800 1.1rem "Bricolage Grotesque",sans-serif;margin:14px 0 4px}
+.it{border-top:2px solid var(--off);padding:8px 0;font-size:14px}.it button{padding:2px 12px;margin:6px 8px 0 0;box-shadow:none;font-size:13px}
+</style></head><body>
+<section id="login">
+<div class="sign"><h1>Cari kelas kosong dengan mudah</h1><p>Fakultas Sains dan Teknologi<br>UIN Syarif Hidayatullah Jakarta</p></div>
+<form id="f">
+<h2>Masuk</h2>
+<label for="nim">NIM</label><input id="nim" inputmode="numeric" autocomplete="username" required>
+<label for="pw">Kata sandi</label><input id="pw" type="password" autocomplete="current-password" required>
+<p id="err" role="alert"></p>
+<button class="pri">Masuk</button>
+<button type="button" id="guest">Lihat tanpa masuk</button>
+<p>Akun PJ untuk demo:<br>NIM 11230001, sandi pjkelas<br>NIM 11230002, sandi pjkelas</p>
+</form>
+</section>
+<div id="app" hidden>
+<header><h1>Kelas Kosong FST</h1><div><span id="who"></span> <button id="out">Keluar</button></div></header>
+<main>
+<nav id="nav" aria-label="Pilih lantai"></nav>
+<h2 id="sum"></h2>
+<div id="free" class="chips" aria-label="Kelas kosong di lantai ini"></div>
+<div class="key"><span><i style="background:var(--ok)"></i>Kosong</span><span><i style="background:#ffd23f"></i>Sudah dipesan</span><span><i style="background:var(--no)"></i>Sedang dipakai</span><span><i style="background:var(--off)"></i>Bukan kelas</span><span id="hint"></span><span id="clock"></span></div>
+<div class="wrap"><div class="side">Sisi FEB</div><div class="map" id="map"></div><div class="side">Sisi FST</div></div>
+<p id="list"></p>
+<details><summary>Tentang project ini</summary>
+<p><b>Masalah:</b> mahasiswa sering harus keliling gedung untuk mencari kelas kosong.</p>
+<p><b>Solusi:</b> denah per lantai yang menunjukkan kelas kosong atau dipakai.</p>
+<p><b>Cara kerja:</b> PJ matkul memesan kelas dengan memilih tanggal, jam mulai, dan jam selesai, sehingga kelas dapat dipesan jauh hari. Hanya PJ pemesan yang bisa mengubah atau menghapus jadwalnya. Jika jadwal bentrok, pemesan berikutnya masuk waiting list dan otomatis mendapat kelas bila pemesan sebelumnya membatalkan.</p>
+</details>
+</main></div>
+<dialog id="dlg">
+<h2 id="dt"></h2>
+<div id="queue"></div>
+<div id="form">
+<h3 id="ft"></h3>
+<label>Mata kuliah<input id="mk" maxlength="40"></label>
+<label>Tanggal<input id="date" type="date"></label>
+<label>Jam mulai<input id="start" type="time"></label>
+<label>Jam selesai<input id="end" type="time"></label>
+<p id="derr" role="alert" style="color:var(--no);font-weight:700"></p>
+<p id="info" role="status" style="font-weight:700"></p>
+<div class="act"><button class="pri" id="isi"></button><button id="kos" hidden>Batal ubah</button></div>
+</div>
+<div class="act" style="margin-top:14px"><button id="batal">Tutup</button></div>
+</dialog>
+<script>
+const F={
+2:{t:["Dosen Perbankan Syariah","Perpus Pascasarjana FEB","Tangga FEB","Prodi Doktor Perbankan Syariah","Guru Besar FEB","Toilet wanita","Toilet pria","Tangga darurat"],
+l:["Teater 2 (2.012)","Multimedia 2.011","Dekanat FST 2.010"],r:["Guru Besar FEB","Teater lantai 2"],
+b:["Toilet pria","Toilet wanita","Dapur FST","Gudang 2.005","Tata Usaha 2.004","Pelayanan 2.003 / Tangga","Ruang Sidang Utama 2.002","Mushola 2.001"]},
+3:{t:["Ruang meeting","Tangga FEB","Student lounge","Executive program","Toilet wanita"],
+l:["Dosen PSTI 3017","Dosen Biologi 3016","Prodi Biologi 3015","Dosen Kimia 3014","Prodi Kimia 3013","Dosen Agribisnis 3012","Prodi Agribisnis 3011"],
+r:["Dosen Perbankan Syariah","Dosen Akuntansi","Dosen Manajemen","Ruang administrasi"],
+b:["Toilet","Dosen TI 3007","Prodi TI 3006B","Dosen S2 Agribisnis 3006A","Tangga FST","Prodi & Dosen MTK 3005","Prodi MTK 3004","Dosen Fisika 3003","*3002|Kelas Fisika"]},
+4:{t:["Teater 4","*A.405|Kelas","*A.406|Kelas","Ruang kosong","*A.407|Kelas","Lobby FEB + lift","Ruang kosong","Ruang kosong","Ruang dosen","Ruang dosen","Toilet"],
+l:["*4018|A.403","*4017|A.402","*4016|A.401","Prodi SI 4015","Dosen SI 4014","Toilet"],r:["Ujian Prodi Eksyar","*A.409|Kelas","Ruang kosong","*A.410|Kelas"],
+b:["Prodi Magister Agribisnis 4010","Dosen Agribisnis 4009","Sidang B 4008","Sidang A 4007","Lobby FST + lift","Dosen FST 4006","*4005|A.413","*4004|A.412","Prodi Magister TI 4003","Prodi Magister TI 4002","Teater 4"]},
+5:{t:["*5012|Kelas","*5013|A.505","*5014|A.506","Lobby FEB + lift, mushola putri","Lab Mineralogi, Petrologi & Geologi 5015","Dosen Teknik Pertambangan","Toilet"],
+l:["*5011|A.504","*5010|A.503","*5009|A.502"],r:["*5023|A.507","*5024|A.508"],
+b:["Toilet","*5004|A.501","Lobby FST + lift","*5003|A.510","*5002|A.509","Pengolahan jurnal 5001"]},
+6:{t:["Teater","*6014|607","*6015|608","*6016|609","Lobby FEB + lift","*6017|610","Sidang A-B 6018-6019","Toilet"],
+l:["*6012|606","*6011|605","*6010|604","*6009|603"],r:["*6025|611","*6026|612","*6027|613"],
+b:["Toilet","*6005|602","*6004|601","Lobby FST + lift","*6003|615","*6002|614","Teater 6001"]},
+7:{t:["HIMSI / HIMA","*7011|A.706","*7010|A.707","Lobby FEB + lift","*7015|A.708","*7014|A.709","Toilet"],
+l:["*7009|A.705","*7008|A.704","*7007|A.703","*7006|A.702","*7005|A.701"],r:["*7020|A.710","*7021|A.711","*7022|A.712"],
+b:["Toilet","Ruang kosong","Lobby FST + lift","*7025|A.715","*7024|A.714","*7023|A.713"]}};
+
+const PJ={"11230001":{pw:"pjkelas",nama:"PJ 0001"},"11230002":{pw:"pjkelas",nama:"PJ 0002"}};
+const $=id=>document.getElementById(id);
+let S={},cur=6,user=null,sel;
+try{S=JSON.parse(localStorage.getItem("kelas-v4"))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem("kelas-v4",JSON.stringify(S))}catch(e){}};
+const hm=t=>jam(t).replace(".",":");
+const tgl=t=>new Date(t).toLocaleDateString("id-ID",{weekday:"short",day:"numeric",month:"short"});
+const fmtD=t=>{const d=new Date(t);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const all=n=>(S[n]||[]).filter(a=>a.e>Date.now()).sort((a,b)=>a.c-b.c);
+function resolve(n){const ok=[];return all(n).map(a=>{const w=ok.some(b=>a.s<b.e&&b.s<a.e);if(!w)ok.push(a);return {...a,w}})}
+const busy=n=>resolve(n).find(a=>!a.w&&a.s<=Date.now()&&Date.now()<a.e);
+const btn=(t,f)=>{const b=el("button","",t);b.onclick=f;return b};
+let edit=null;
+const jam=t=>new Date(t).toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"});
+const rooms=f=>Object.values(F[f]).flat().filter(x=>x[0]=="*").map(x=>x.slice(1).split("|")[0]);
+function el(tag,cls,text){const e=document.createElement(tag);e.className=cls;if(text!=null)e.textContent=text;return e}
+function cell(x){
+ if(x[0]!="*")return el("div","r"+(x=="Toilet"?" wc":""),x);
+ const [n,k]=x.slice(1).split("|"),b=el("button","r kls"+(busy(n)?" no":""));
+ b.id="r"+n;b.tabIndex=0;
+ const a=busy(n),nx=resolve(n).filter(x=>!x.w&&x.s>Date.now()).sort((x,y)=>x.s-y.s)[0];
+ b.append(el("span","num",n),el("span","",k),el("span","",a?"Sedang dipakai":nx?"Dipesan, belum mulai":"Kosong"));
+ if(a)b.append(el("span","",(a.mk?a.mk+", ":"")+"s.d. "+hm(a.e)));
+ if(!a&&nx)b.classList.add("bk");
+ else if(nx)b.append(el("span","",(fmtD(nx.s)==fmtD(Date.now())?"":tgl(nx.s)+" ")+hm(nx.s)+" sampai "+hm(nx.e)));
+ b.onclick=()=>openRoom(n);
+ return b}
+function fillForm(a){const now=Date.now(),s=a?a.s:now,e=a?a.e:Math.min(now+6e6,new Date().setHours(23,59,0,0));
+ $("mk").value=a?a.mk:"";$("date").value=fmtD(s);$("date").min=fmtD(now);$("start").value=hm(s);$("end").value=hm(e);
+ $("derr").textContent="";$("ft").textContent=a?"Ubah jadwal":"Pesan kelas";$("isi").textContent=a?"Simpan perubahan":"Pesan kelas";$("kos").hidden=!a}
+function renderList(){
+ const q=resolve(sel).sort((a,b)=>a.s-b.s);
+ $("queue").replaceChildren(el("h3","","Jadwal"),...(q.length?q.map(a=>{
+  const d=el("div","it",tgl(a.s)+", "+hm(a.s)+" sampai "+hm(a.e)+": "+(a.mk||"Tanpa nama")+" ("+(user&&a.by===user.id?"milik Anda":a.nama)+")"+(a.w?", menunggu":""));
+  if(user&&a.by===user.id){const u=el("div","");u.append(btn("Ubah",()=>{edit=a.id;fillForm(a)}),btn("Hapus",()=>{S[sel]=(S[sel]||[]).filter(x=>x.id!==a.id);if(edit===a.id)edit=null;save();renderList();fillForm();draw()}));d.append(u)}
+  return d}):[el("p","","Belum ada jadwal.")]))}
+function openRoom(n){sel=n;edit=null;$("dt").textContent="Ruang "+n;$("form").hidden=!user;$("info").textContent="";fillForm();renderList();$("dlg").showModal()}
+function group(c,a){const d=el("div",c),i=c=="row"?a.findIndex(x=>x.startsWith("Lobby")):-1;
+ if(i<0)d.append(...a.map(cell));else{const x=cell(a[i]);x.classList.add("lob");d.append(group("half",a.slice(0,i)),x,group("half",a.slice(i+1)))}
+ return d}
+function draw(){
+ const d=F[cur],R=rooms(cur),free=R.filter(n=>!busy(n));
+ $("map").dataset.f=cur;
+ $("map").replaceChildren(group("row",d.t),group("col",d.l),el("div","mid","Lantai "+cur),group("col",d.r),group("row",d.b));
+ $("free").replaceChildren(...free.map(n=>{const c=el("button","",n);c.onclick=()=>{const t=$("r"+n);t.scrollIntoView({block:"center",inline:"center",behavior:"smooth"});t.focus({preventScroll:true})};return c}));
+ $("sum").textContent=R.length?free.length+" dari "+R.length+" kelas kosong":"Tidak ada ruang kelas di lantai ini";
+ $("list").textContent="Kelas kosong per lantai: "+Object.keys(F).filter(f=>rooms(f).length).map(f=>"lantai "+f+" ada "+rooms(f).filter(n=>!busy(n)).length).join(", ")+".";
+ $("nav").replaceChildren(...Object.keys(F).map(f=>{const b=el("button","","Lt "+f);b.setAttribute("aria-pressed",f==cur);b.onclick=()=>{cur=+f;draw()};return b}))}
+function enter(u){user=u;$("login").hidden=true;$("app").hidden=false;
+ $("who").textContent=u?u.nama+" (PJ matkul)":"Hanya melihat";
+ $("hint").textContent=u?"Ketuk kelas untuk memesan atau mengubah jadwal":"Ketuk kelas untuk melihat jadwal";draw()}
+$("f").onsubmit=e=>{e.preventDefault();const id=$("nim").value.trim(),a=PJ[id];
+ if(a&&a.pw!==$("pw").value){$("err").textContent="Kata sandi salah. Silakan coba lagi.";return}
+ $("err").textContent="";enter(a?{...a,id}:null)};
+window.onstorage=()=>{try{S=JSON.parse(localStorage.getItem("kelas-v4"))||{}}catch(e){}if(!$("app").hidden)draw()};
+$("guest").onclick=()=>enter(null);
+$("out").onclick=()=>{user=null;$("f").reset();$("app").hidden=true;$("login").hidden=false};
+$("isi").onclick=()=>{const d=$("date").value,sv=$("start").value,ev=$("end").value,err=t=>{$("derr").textContent=t;$("info").textContent=""};
+ if(!d||!sv||!ev)return err("Lengkapi tanggal, jam mulai, dan jam selesai.");
+ const [y,m,dd]=d.split("-"),[sh,sm]=sv.split(":"),[eh,em]=ev.split(":"),s=new Date(y,m-1,dd,sh,sm).getTime(),e=new Date(y,m-1,dd,eh,em).getTime();
+ if(e<=s)return err("Jam selesai harus setelah jam mulai.");
+ if(e<=Date.now())return err("Jadwal ini sudah lewat.");
+ const q=S[sel]||[];let a=edit&&q.find(x=>x.id===edit&&x.by===user.id);
+ if(a){a.s=s;a.e=e;a.mk=$("mk").value.trim()}else{a={id:Date.now()+Math.random().toString(36).slice(2,6),by:user.id,nama:user.nama,mk:$("mk").value.trim(),s,e,c:Date.now()};q.push(a)}
+ S[sel]=q;save();const w=resolve(sel).find(x=>x.id===a.id).w;edit=null;fillForm();renderList();draw();
+ $("info").textContent=w?"Jadwal bentrok dengan pemesanan lain, sehingga masuk waiting list. Jadwal aktif otomatis jika pemesanan tersebut dibatalkan.":"Jadwal tersimpan."};
+$("kos").onclick=()=>{edit=null;fillForm()};
+$("batal").onclick=()=>$("dlg").close();
+let tm;
+function sched(){clearTimeout(tm);const now=Date.now();let nx=now+30000;for(const n in S)for(const a of S[n]||[]){if(a.s>now&&a.s<nx)nx=a.s;if(a.e>now&&a.e<nx)nx=a.e}tm=setTimeout(()=>{if(!$("app").hidden)draw();else sched()},nx-now+200)}
+const d0=draw;draw=()=>{d0();sched()};
+const clk=()=>{$("clock").textContent="Waktu saat ini "+new Date().toLocaleTimeString("id-ID")};clk();setInterval(clk,1000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!$("app").hidden)draw()});
+sched();
+</script></body></html>
