@@ -2,7 +2,7 @@
 
 Website untuk melihat ketersediaan ruang kelas di Gedung Fakultas Sains dan Teknologi (FST) UIN Syarif Hidayatullah Jakarta, lengkap dengan denah per lantai.
 
-**Buka website:** https://lauriekhayla.github.io/tes/
+**Buka website:** https://lauriekhayla.github.io/kelas-kosong-fst/
 
 ## Latar Belakang
 
